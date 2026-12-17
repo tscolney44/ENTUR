@@ -1,0 +1,13 @@
+{
+  "name": "entur",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["apps/web", "packages/shared"],
+  "scripts": {
+    "dev": "npm run dev --workspace @entur/web",
+    "build": "npm run build --workspace @entur/web",
+    "lint": "npm run lint --workspace @entur/web",
+    "typecheck": "npm run typecheck --workspace @entur/web"
+  },
+  "engines": { "node": ">=20.11.0" }
+}
