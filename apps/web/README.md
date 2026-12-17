@@ -28,3 +28,5 @@ Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in the local 
 ## Still in progress
 
 Poster/backdrop delivery, full admin upload/publish workflows, robust player controls, series watchlist, account/device management actions, production hosting, accessibility and end-to-end QA.
+
+CI validates the web workspace on pull requests before changes are merged.
