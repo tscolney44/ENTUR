@@ -68,7 +68,7 @@ export default function Home() {
   return <main>
     <header className="shell topbar">
       <Link className="brand" href="/">ENTUR</Link>
-      <nav className="nav"><a href="#movies">Movies</a><a href="#series">Series</a><a href="#account">Account</a></nav>
+      <nav className="nav"><a href="#movies">Movies</a><a href="#series">Series</a><a href="/account">My account</a><a href="/admin">Studio</a></nav>
       <span className="muted" style={{fontSize:13}}>{user ? user : "Mizo stories. One home."}</span>
     </header>
     <section className="shell hero">
