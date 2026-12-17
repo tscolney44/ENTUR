@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import "./globals.css";
+import "./globals.css";\nimport { PwaRegister } from "./pwa-register";
 
 export const metadata: Metadata = {
   title: "ENTUR — Mizo Movies & Series",
@@ -15,5 +15,5 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body><PwaRegister />{children}</body></html>;
 }
