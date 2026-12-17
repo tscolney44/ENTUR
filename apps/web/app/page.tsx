@@ -56,7 +56,7 @@ export default function Home() {
     const {error} = await supabase.auth.signUp({email,password});
     setMessage(error?.message ?? "Account created. Check your email if confirmation is enabled.");
   }
-  async function signOut() {
+  async function signInGoogle() {\n    if (!supabase) return;\n    const { error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin } });\n    if (error) setMessage(error.message);\n  }\n  async function signOut() {
     if (!supabase) return;
     await supabase.auth.signOut();
     setMessage("Signed out.");
@@ -94,7 +94,7 @@ export default function Home() {
     <section id="account" className="shell section">
       <div className="panel">
         <div className="section-head"><h2>Your ENTUR account</h2>{user && <button className="btn" onClick={signOut}>Sign out</button>}</div>
-        {user ? <p className="muted">Signed in as {user}. Your watch history and watchlist will be available here as those features are connected.</p> : <form className="auth-form" onSubmit={signIn}><input type="email" required placeholder="Email address" value={email} onChange={e=>setEmail(e.target.value)}/><input type="password" required minLength={6} placeholder="Password" value={password} onChange={e=>setPassword(e.target.value)}/><button className="btn primary" type="submit" disabled={!supabase}>Sign in</button><button className="btn" type="button" onClick={signUp} disabled={!supabase}>Create account</button></form>}
+        {user ? <p className="muted">Signed in as {user}. Your watch history and watchlist will be available here as those features are connected.</p> : <form className="auth-form" onSubmit={signIn}><input type="email" required placeholder="Email address" value={email} onChange={e=>setEmail(e.target.value)}/><input type="password" required minLength={6} placeholder="Password" value={password} onChange={e=>setPassword(e.target.value)}/><button className="btn primary" type="submit" disabled={!supabase}>Sign in</button><button className="btn" type="button" onClick={signUp} disabled={!supabase}>Create account</button><button className="btn" type="button" onClick={signInGoogle} disabled={!supabase}>Continue with Google</button></form>}
         <div className="status">{message || (!supabase ? "Supabase configuration is needed before account access can work." : "Google sign-in will be enabled after OAuth credentials are configured.")}</div>
       </div>
     </section>
