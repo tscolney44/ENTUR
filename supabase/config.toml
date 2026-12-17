@@ -1,0 +1,4 @@
+project_id = "flyokmtmjnvihtfjowag"
+
+[functions.video-access]
+verify_jwt = true
