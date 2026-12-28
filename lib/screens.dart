@@ -4,7 +4,7 @@ import 'player.dart';
 
 class Poster extends StatelessWidget {
   const Poster(this.t, {super.key});
-  final Row t;
+  final DbRow t;
   @override
   Widget build(BuildContext context) {
     final url = thumb(t);
@@ -26,13 +26,13 @@ class Poster extends StatelessWidget {
 
 class TitlesBuilder extends StatefulWidget {
   const TitlesBuilder(this.builder, {super.key});
-  final Widget Function(List<Row>) builder;
+  final Widget Function(List<DbRow>) builder;
   @override
   State<TitlesBuilder> createState() => _TitlesState();
 }
 
 class _TitlesState extends State<TitlesBuilder> {
-  late Future<List<Row>> data = fetchTitles();
+  late Future<List<DbRow>> data = fetchTitles();
   Future<void> reload() async {
     setState(() {
       data = fetchTitles();
@@ -41,7 +41,7 @@ class _TitlesState extends State<TitlesBuilder> {
   }
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<List<Row>>(
+  Widget build(BuildContext context) => FutureBuilder<List<DbRow>>(
         future: data,
         builder: (_, s) {
           if (s.hasError) {
@@ -60,7 +60,7 @@ class _TitlesState extends State<TitlesBuilder> {
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
-  Widget row(String name, List<Row> list) => list.isEmpty
+  Widget row(String name, List<DbRow> list) => list.isEmpty
       ? const SizedBox()
       : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Padding(
@@ -149,7 +149,7 @@ class LibraryScreen extends StatelessWidget {
 
 class DetailsScreen extends StatelessWidget {
   const DetailsScreen(this.t, {super.key});
-  final Row t;
+  final DbRow t;
 
   void watch(BuildContext context, {String? episodeId}) => Navigator.push(
       context,
@@ -174,7 +174,7 @@ class DetailsScreen extends StatelessWidget {
               icon: const Icon(Icons.play_arrow),
               label: const Text('Watch'))
         else
-          FutureBuilder<List<Row>>(
+          FutureBuilder<List<DbRow>>(
             future: fetchSeasons(t['id']),
             builder: (_, s) {
               if (s.hasError) return const Text('Could not load episodes');
@@ -185,7 +185,7 @@ class DetailsScreen extends StatelessWidget {
                     initiallyExpanded: season['season_number'] == 1,
                     title: Text('Season ${season['season_number']}'),
                     children: [
-                      for (final e in List<Row>.from(season['episodes'])
+                      for (final e in List<DbRow>.from(season['episodes'])
                         ..sort((a, b) => (a['episode_number'] as int)
                             .compareTo(b['episode_number'] as int)))
                         if (e['status'] == 'published')

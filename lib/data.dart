@@ -5,22 +5,22 @@ const supabaseUrl = 'https://nlmkpodsybkkqjqllley.supabase.co';
 const supabaseKey = 'sb_publishable_OOxAhqSC3Q0tokB4R2Rx8A_UxXvTeee';
 SupabaseClient get db => Supabase.instance.client;
 
-typedef Row = Map<String, dynamic>;
+typedef DbRow = Map<String, dynamic>;
 
-Future<List<Row>> fetchTitles() => db
+Future<List<DbRow>> fetchTitles() => db
     .from('titles')
     .select()
     .eq('status', 'published')
     .order('published_at', ascending: false)
     .limit(100);
 
-Future<List<Row>> fetchSeasons(String titleId) => db
+Future<List<DbRow>> fetchSeasons(String titleId) => db
     .from('seasons')
     .select('season_number, episodes(id, episode_number, title, status)')
     .eq('title_id', titleId)
     .order('season_number');
 
-String? thumb(Row t) => t['thumbnail_path'] == null
+String? thumb(DbRow t) => t['thumbnail_path'] == null
     ? null
     : db.storage.from('thumbnails').getPublicUrl(t['thumbnail_path']);
 
