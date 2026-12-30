@@ -1,25 +1,35 @@
 # Adds internet permission and the sign-in link to the generated platform files.
-import pathlib, plistlib, re
+import pathlib, plistlib
 
 m = pathlib.Path('android/app/src/main/AndroidManifest.xml')
-if m.exists():
-    s = m.read_text()
-    if 'login-callback' not in s:
-        s = s.replace('<application', '<uses-permission android:name="android.permission.INTERNET"/>\n    <application', 1)
-        s = re.sub(r'android:label="[^"]*"', 'android:label="ENTUR"', s, count=1)
-        link = '''<intent-filter>
+s = m.read_text()
+if 'login-callback' not in s:
+    s = s.replace('<application', '<uses-permission android:name="android.permission.INTERNET"/>\n    <application', 1)
+    s = s.replace('android:label="entur"', 'android:label="ENTUR"')
+    link = '''<intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="entur" android:host="login-callback"/>
             </intent-filter>
         </activity>'''
-        s = s.replace('</activity>', link, 1)
-        m.write_text(s)
+    s = s.replace('</activity>', link, 1)
+    m.write_text(s)
+
+s = m.read_text()
+if 'LEANBACK' not in s:
+    s = s.replace('<application', '<uses-feature android:name="android.software.leanback" android:required="false"/>\n    <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>\n    <application android:banner="@drawable/banner"', 1)
+    s = s.replace('android.intent.category.LAUNCHER"/>', 'android.intent.category.LAUNCHER"/>\n                <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>')
+    m.write_text(s)
+pathlib.Path('android/app/src/main/res/drawable/banner.png').write_bytes(pathlib.Path('assets/banner.png').read_bytes())
+for f in pathlib.Path('android/app/src/main/res').glob('drawable*/launch_background.xml'):
+    f.write_text(f.read_text().replace('@android:color/white', '@android:color/black').replace('?android:colorBackground', '@android:color/black'))
+i = pathlib.Path('web/index.html')
+i.write_text(i.read_text().replace('<title>entur</title>', '<title>ENTUR</title>'))
 
 p = pathlib.Path('ios/Runner/Info.plist')
-if p.exists():
-    d = plistlib.loads(p.read_bytes())
-    d['CFBundleDisplayName'] = 'ENTUR'
-    d['CFBundleURLTypes'] = [{'CFBundleURLSchemes': ['entur']}]
-    p.write_bytes(plistlib.dumps(d))
+d = plistlib.loads(p.read_bytes())
+d['CFBundleDisplayName'] = 'ENTUR'
+d['CFBundleURLTypes'] = [{'CFBundleURLSchemes': ['entur']}]
+d['NSPhotoLibraryUsageDescription'] = 'Choose a thumbnail'
+p.write_bytes(plistlib.dumps(d))

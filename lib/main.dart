@@ -20,6 +20,10 @@ Future<void> main() async {
       brightness: Brightness.dark,
       colorScheme: const ColorScheme.dark(primary: amber, surface: Colors.black),
       scaffoldBackgroundColor: Colors.black,
+      navigationBarTheme: const NavigationBarThemeData(
+          backgroundColor: Colors.black, indicatorColor: Color(0x33FFB347)),
+      navigationRailTheme: const NavigationRailThemeData(
+          backgroundColor: Colors.black, indicatorColor: Color(0x33FFB347)),
     ),
     home: const Shell(),
   ));

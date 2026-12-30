@@ -18,10 +18,10 @@ jobs:
         with: { channel: stable }
       - run: flutter create . --org com.tscolney --platforms=android,ios,web
       - run: python3 tool/platforms.py
-      - run: flutter pub get
+      - run: flutter pub get && dart run flutter_launcher_icons
       - run: flutter build apk --release --build-name=${{ inputs.version }} --build-number=${{ github.run_number }}
       - run: flutter build web --release --base-href=/
-      - run: cp build/app/outputs/flutter-apk/app-release.apk ENTUR.apk && cd build/web && zip -r ../../ENTUR-web.zip . -x "*.DS_Store"
+      - run: cp build/app/outputs/flutter-apk/app-release.apk ENTUR.apk && cd build/web && zip -r ../../ENTUR-web.zip .
       - uses: actions/upload-artifact@v4
         with: { name: android-web, path: "ENTUR*" }
   ios:
@@ -32,7 +32,7 @@ jobs:
         with: { channel: stable }
       - run: flutter create . --org com.tscolney --platforms=android,ios,web
       - run: python3 tool/platforms.py
-      - run: flutter pub get
+      - run: flutter pub get && dart run flutter_launcher_icons
       - run: flutter build ios --release --no-codesign --build-name=${{ inputs.version }} --build-number=${{ github.run_number }}
       - run: mkdir Payload && cp -r build/ios/iphoneos/Runner.app Payload/ && zip -r ENTUR-unsigned.ipa Payload
       - uses: actions/upload-artifact@v4
@@ -48,15 +48,15 @@ jobs:
         with: { channel: stable }
       - run: flutter create . --org com.tscolney --platforms=android,ios,web
       - run: python3 tool/platforms.py
-      - run: flutter pub get
+      - run: flutter pub get && dart run flutter_launcher_icons
       - run: flutter build web --release --base-href=/
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy build/web --project-name=entur --branch=main --commit-dirty=true
-        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
