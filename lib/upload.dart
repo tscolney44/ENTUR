@@ -154,7 +154,7 @@ class _UploadState extends State<UploadScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 640),
             child: ListView(padding: const EdgeInsets.all(16), children: [
-              SegmentedButton(
+              SegmentedButton<String>(
                   segments: const [
                     ButtonSegment(value: 'movie', label: Text('Movie')),
                     ButtonSegment(value: 'series', label: Text('Series')),
