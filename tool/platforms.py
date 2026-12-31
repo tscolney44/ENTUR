@@ -33,3 +33,9 @@ d['CFBundleDisplayName'] = 'ENTUR'
 d['CFBundleURLTypes'] = [{'CFBundleURLSchemes': ['entur']}]
 d['NSPhotoLibraryUsageDescription'] = 'Choose a thumbnail'
 p.write_bytes(plistlib.dumps(d))
+
+# Android lint crashes inside a plugin during release builds, so skip that check.
+for name, q in (('android/build.gradle.kts', '"'), ('android/build.gradle', "'")):
+    g = pathlib.Path(name)
+    if g.exists() and 'lintVital' not in g.read_text():
+        g.write_text(g.read_text() + '\nsubprojects {\n    tasks.matching { it.name.startsWith(' + q + 'lintVital' + q + ') }.configureEach { enabled = false }\n}\n')
